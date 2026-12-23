@@ -72,3 +72,16 @@ aws_credentials
 /data/spark/
 /logs/ai_audit.jsonl
 /logs/*.jsonl
+
+# .NET build artifacts
+**/[Bb]in/
+**/[Oo]bj/
+**/TestResults/
+
+# Visual Studio local files
+.vs/
+*.user
+*.suo
+
+# .NET test coverage
+**/coverage.cobertura.xml

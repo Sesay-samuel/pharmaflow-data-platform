@@ -1,32 +1,36 @@
 using Npgsql;
+using PharmaFlow.Api.GraphQL;
 using PharmaFlow.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Register API controllers.
+// REST API
 builder.Services.AddControllers();
 
-// Register OpenAPI documentation.
+// OpenAPI documentation
 builder.Services.AddOpenApi();
 
-// Configure PostgreSQL.
+// PostgreSQL configuration
 var connectionString = builder.Configuration
     .GetConnectionString("PharmaFlow")
     ?? throw new InvalidOperationException(
         "PharmaFlow database connection is not configured."
     );
 
-// Register PostgreSQL data source.
+// Database connection pool
 builder.Services.AddSingleton<NpgsqlDataSource>(
     _ => NpgsqlDataSource.Create(connectionString)
 );
 
-// Register reporting service.
+// Shared reporting service
 builder.Services.AddScoped<ReportsService>();
+
+// GraphQL configuration
+builder.AddGraphQL()
+    .AddQueryType<Query>();
 
 var app = builder.Build();
 
-// Enable OpenAPI documentation in development.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -34,6 +38,10 @@ if (app.Environment.IsDevelopment())
 
 app.UseAuthorization();
 
+// REST endpoints
 app.MapControllers();
+
+// GraphQL endpoint
+app.MapGraphQL("/graphql");
 
 app.Run();

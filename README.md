@@ -1,504 +1,504 @@
+﻿# PharmaFlow — Full-Stack Data Engineering & Agentic AI Platform
 
-# PharmaFlow Data Engineering & Agentic AI Platform
+[![PharmaFlow CI](https://github.com/Sesay-samuel/pharmaflow-data-platform/actions/workflows/pharmaflow-ci.yml/badge.svg)](https://github.com/Sesay-samuel/pharmaflow-data-platform/actions/workflows/pharmaflow-ci.yml)
 
-**End-to-End Data Engineering | AWS | Python | Apache Airflow | PostgreSQL | Terraform | Agentic AI | Ollama | MCP | CI/CD**
+**C# | .NET | React | Next.js | TypeScript | GraphQL | Python | AWS | PostgreSQL | Terraform | Agentic AI**
 
-PharmaFlow is an end-to-end data engineering and Agentic AI portfolio project simulating pharmacy retail and wholesale operations.
+## Overview
 
-The platform demonstrates how operational data can be generated, ingested, validated, transformed, orchestrated, stored, queried, and analysed using modern data engineering and AI technologies.
+PharmaFlow is an end-to-end software engineering, data engineering
+and Agentic AI portfolio project simulating pharmacy retail and
+wholesale operations.
 
-It combines a Bronze/Silver/Gold medallion architecture with AWS cloud analytics, automated testing, natural-language AI analytics, and execution monitoring.
+The platform combines full-stack application development, automated
+data pipelines, cloud analytics, infrastructure as code, AI-powered
+analytics and continuous integration.
 
 All pharmacy datasets are synthetic.
 
 ## Live Analytics Dashboard
 
-**[Launch PharmaFlow Analytics Dashboard](https://pharmaflow-analytics-dashboard.streamlit.app/)**
+[Launch PharmaFlow Analytics Dashboard](https://pharmaflow-analytics-dashboard.streamlit.app/)
 
-The publicly hosted Streamlit dashboard provides interactive analytics for branch revenue, medicine revenue, and supplier spending.
+The hosted Streamlit dashboard provides interactive pharmacy
+analytics using curated Gold-layer Parquet datasets.
 
-It uses curated Gold-layer Parquet datasets and does not require visitors to provide AWS credentials or connect to PostgreSQL.
+The Next.js dashboard, ASP.NET Core API and Agentic AI assistant
+are separate local development applications.
 
-## Agentic AI Analytics
+## Key Features
 
-PharmaFlow also includes a locally running AI analytics assistant powered by:
+### Full-Stack Software Engineering
 
-- Ollama and Qwen3 4B
-- Model Context Protocol (MCP)
-- Python analytics tools
-- Streamlit
-- Read-only Gold-layer Parquet datasets
-
-Users can ask natural-language questions such as:
-
-- Which are the top three pharmacy branches by revenue?
-- Which medicines generate the highest revenue?
-- What is the total supplier spending?
-
-The AI assistant validates tool requests and uses approved analytics functions to retrieve results.
-
-The local AI application is separate from the publicly hosted analytics dashboard.
-
-See [Agentic AI Documentation](docs/agentic-ai.md).
-
-## AI Observability and Monitoring
-
-PharmaFlow includes a separate local Streamlit monitoring dashboard for AI analytics operations.
-
-Monitoring capabilities include:
-
-- Persistent JSONL audit logging
-- Tool execution counts
-- Successful and failed execution tracking
-- Success-rate calculations
-- Average execution duration
-- Per-tool performance metrics
-- Recent audit event inspection
-
-Audit events record approved tool names, execution status, timestamps, and durations without storing user questions or analytics results.
-
-Run the local monitoring dashboard:
-
-```bash
-python -m streamlit run dashboard/ai_monitoring.py --server.port 8503
-```
-
-The dashboard is available locally at `http://localhost:8503`.
-
-## Project Highlights
+- ASP.NET Core Web API using C# and .NET 10
+- REST API and GraphQL reporting endpoints
+- Hot Chocolate GraphQL integration
+- OpenAPI documentation
+- PostgreSQL database integration using Npgsql
+- Next.js and React analytics dashboard
+- TypeScript, Tailwind CSS and Recharts
+- Interactive charts and business reporting
+- Shared backend reporting service
+- Automated REST and GraphQL integration testing
 
 ### Data Engineering
 
-- Developed Python ETL pipelines using pandas and SQLAlchemy.
-- Processed 10,000 synthetic retail sales and 3,000 wholesale orders.
-- Implemented Bronze, Silver, and Gold medallion architecture.
-- Added automated data validation and transformation.
-- Orchestrated data workflows using Apache Airflow.
-- Integrated PostgreSQL and Amazon S3.
-- Created three curated Gold-layer Parquet analytics datasets.
-- Registered analytics datasets in AWS Glue Data Catalog.
-- Queried curated datasets using Amazon Athena.
-- Provisioned cloud resources using Terraform.
+- Python ETL pipelines using pandas and SQLAlchemy
+- Bronze, Silver and Gold medallion architecture
+- Automated data cleaning and quality validation
+- Apache Airflow workflow orchestration
+- PostgreSQL relational data storage
+- Amazon S3 data lake integration
+- AWS Glue Data Catalog
+- Amazon Athena SQL analytics
+- Curated Parquet analytics datasets
 
-### Agentic AI Engineering
+### Agentic AI
 
-- Integrated a local Qwen3 4B model through Ollama.
-- Implemented MCP client/server communication.
-- Developed approved read-only pharmacy analytics tools.
-- Added tool argument validation and dataset restrictions.
-- Implemented structured audit logging and execution monitoring.
-- Built a local Streamlit AI analytics interface.
+- Local Ollama and Qwen3 4B integration
+- Model Context Protocol (MCP)
+- Approved read-only analytics tools
+- Natural-language pharmacy analytics
+- Tool argument validation and dataset restrictions
+- Structured JSONL audit logging
+- AI execution monitoring
+- Streamlit AI analytics interface
 
-### Software Engineering and DevOps
+### Cloud Engineering and DevOps
 
-- Implemented automated testing using pytest.
-- Verified 77 distinct automated tests passing locally.
-- Configured GitHub Actions CI and Docker builds.
-- Implemented AWS monitoring using CloudWatch and SNS.
-- Developed a publicly accessible Streamlit analytics dashboard.
-- Added automated tests for AI reliability, security boundaries, audit persistence, and execution metrics.
+- Amazon S3, Lambda and IAM
+- AWS Glue and Athena
+- Amazon CloudWatch and SNS
+- Terraform infrastructure as code
+- EC2 and RDS infrastructure definitions
+- Aurora PostgreSQL infrastructure design
+- Private subnet and security group configuration
+- Docker containerisation
+- GitHub Actions continuous integration
+- Cross-platform Terraform provider validation
 
-## Architecture
+## System Architecture
 
-```text
-Synthetic Pharmacy Data
-          |
-          v
-   Python ETL Pipeline
-          |
-          v
- Data Quality Validation
-          |
-          v
- Bronze / Silver / Gold
-          |
-     +----+----+
-     |         |
-     v         v
- PostgreSQL  Amazon S3
-               |
-               v
-        Gold Parquet Data
-               |
-               v
-       AWS Glue Catalog
-               |
-               v
-          Athena SQL
-               |
-               v
-       Analytics Results
+```mermaid
+flowchart TD
+    A[Synthetic Pharmacy Data] --> B[Python ETL Pipeline]
+    B --> C[Bronze Layer]
+    C --> D[Silver Layer]
+    D --> E[Gold Layer]
 
-Supporting components:
-- Apache Airflow: Workflow orchestration
-- AWS Lambda / API Gateway: Cloud integration
-- Terraform: Infrastructure as code
-- Docker: Containerization
-- GitHub Actions: CI automation
-- CloudWatch / SNS: Monitoring
-- Streamlit: Interactive dashboard
+    F[Apache Airflow] -. Orchestration .-> B
+
+    D --> G[(PostgreSQL 16)]
+    E --> H[Gold Parquet Datasets]
+    E --> I[Amazon S3]
+
+    G --> J[ASP.NET Core API]
+    J --> K[REST API]
+    J --> L[GraphQL]
+    L --> M[Next.js Reporting Route]
+    M --> N[React and TypeScript Dashboard]
+
+    I --> O[AWS Glue Data Catalog]
+    O --> P[Amazon Athena]
+
+    H --> Q[Streamlit Dashboard]
+    H --> R[MCP Analytics Tools]
+    R --> S[Ollama Qwen3 4B]
+    S --> T[Agentic AI Dashboard]
+
+    R --> U[AI Audit Logging and Monitoring]
+
+    V[Terraform Aurora Configuration] -. Future Deployment .-> W[(Amazon Aurora PostgreSQL)]
 ```
 
-This diagram provides a conceptual overview of the platform rather than claiming that every component runs in one continuously deployed environment.
-See [Architecture Documentation](docs/architecture.md).
+The diagram includes implemented local applications, previously
+verified AWS integrations and proposed cloud infrastructure.
+
+It does not represent a single continuously deployed production system.
 
 ## Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Programming | Python 3.12, SQL |
-| Data Processing | pandas, PyArrow |
-| Database | PostgreSQL 16, SQLAlchemy |
+| Frontend | Next.js, React, TypeScript, Tailwind CSS |
+| Data Visualisation | Recharts, Streamlit |
+| Backend | C#, .NET 10, ASP.NET Core |
+| APIs | REST, GraphQL, Hot Chocolate, OpenAPI |
+| Database | PostgreSQL 16, SQLAlchemy, Npgsql |
+| Data Engineering | Python 3.12, pandas, PyArrow |
 | Orchestration | Apache Airflow |
 | Cloud Storage | Amazon S3 |
-| Cloud Integration | AWS Lambda, API Gateway |
-| Data Catalog | AWS Glue |
-| Serverless Analytics | Amazon Athena |
-| Dashboard | Streamlit |
-| Agentic AI | Ollama, Qwen3 4B |
-| AI Tool Integration | Model Context Protocol (MCP), Python |
-| AI Observability | JSONL audit logging, execution metrics, Streamlit monitoring |
-| Infrastructure | Terraform, Docker |
-| Monitoring | Amazon CloudWatch, SNS |
-| Testing | pytest (77 distinct tests verified locally) |
-| CI/CD | GitHub Actions, Git |
+| Cloud Integration | AWS Lambda, IAM, API Gateway |
+| Cloud Analytics | AWS Glue, Amazon Athena |
+| Database Infrastructure | Amazon Aurora and RDS Terraform |
+| Compute Infrastructure | Amazon EC2 Terraform |
+| Artificial Intelligence | Ollama, Qwen3 4B |
+| AI Integration | Model Context Protocol |
+| Monitoring | CloudWatch, SNS, JSONL audit logs |
+| Testing | pytest, xUnit |
+| DevOps | Docker, Git, GitHub Actions, Terraform |
 
-## Medallion Data Architecture
-
-PharmaFlow organizes its data into three processing layers.
-
-### Bronze Layer
-
-Stores raw synthetic pharmacy data from source systems.
-
-### Silver Layer
-
-Contains cleaned, validated, and standardized data.
-Processing includes duplicate handling, required-field validation, quantity checks, and calculated-value verification.
-
-### Gold Layer
-
-Contains curated datasets for business reporting and analytics.
-The three principal Gold datasets are:
-
-| Dataset | Purpose |
-|---|---|
-| `branch_revenue` | Revenue and transaction analysis by branch |
-| `medicine_revenue` | Medicine sales and revenue analysis |
-| `supplier_spend` | Wholesale supplier purchasing analysis |
-
-## Dataset
-
-The synthetic dataset includes:
+## Synthetic Dataset
 
 | Dataset | Records |
 |---|---:|
+| Pharmacy branches | 8 |
 | Medicines | 30 |
 | Suppliers | 12 |
-| Branches | 8 |
 | Retail sales | 10,000 |
 | Wholesale orders | 3,000 |
-All records are synthetic. No real patient or customer information is used.
+| Total transaction records | 13,000 |
 
-## AWS Data Lake and Analytics
+## Medallion Architecture
 
-PharmaFlow integrates Amazon S3, AWS Glue Data Catalog, and Amazon Athena.
+### Bronze
 
-### Amazon S3
+Raw synthetic pharmacy source data.
 
-The data lake uses the following prefixes:
+### Silver
 
-```text
-audit/
-bronze/
-silver/
-gold/
+Cleaned, standardised and validated operational datasets.
 
-```
-The project has also produced these Gold outputs:
+### Gold
 
-```text
-gold/api_summary.json
-gold/branch_revenue.parquet
-gold/medicine_revenue.parquet
-gold/supplier_spend.parquet
+Curated business analytics datasets:
 
-```
-For the Glue and Athena integration, curated Parquet objects are stored under dataset-specific prefixes:
-
-```text
-gold/branch_revenue/data.parquet
-gold/medicine_revenue/data.parquet
-gold/supplier_spend/data.parquet
-
-```
-
-### AWS Glue Data Catalog
-
-**Database:** `pharmaflow_analytics`
-Three external Parquet tables were successfully registered:
-- `branch_revenue`
-- `medicine_revenue`
-- `supplier_spend`
-
-### Amazon Athena
-
-**Workgroup:** `pharmaflow-analytics`
-All three Gold datasets were successfully queried using SQL.
-Example:
-
-```sql
-SELECT *
-FROM pharmaflow_analytics.branch_revenue
-LIMIT 5;
-
-```
-
-### Verified Athena Results
-
-| Dataset | Query Status | Data Scanned |
-|---|---|---:|
-| Branch revenue | SUCCEEDED | 883 bytes |
-| Medicine revenue | SUCCEEDED | 1,238 bytes |
-| Supplier spend | SUCCEEDED | 1,035 bytes |
-| **Total** | **3 successful queries** | **3,156 bytes** |
-These figures describe the three recorded validation queries, not the total volume of data processed by the platform.
-The integration was validated on **15 November 2026**.
-See [AWS Glue and Athena Documentation](docs/aws-glue-athena.md).
-
-## Apache Airflow Orchestration
-
-Apache Airflow orchestrates the PharmaFlow data processing workflow.
-**DAG ID:** `pharmaflow_medallion_pipeline`
-The DAG coordinates processing activities across the medallion pipeline.
-Previously verified results include four successful DAG runs.
-
-## PostgreSQL Integration
-
-PostgreSQL provides relational storage for operational datasets.
-Verified records include:
-- Retail sales: 10,000
-- Wholesale orders: 3,000
-PostgreSQL runs locally using Docker.
-
-## Streamlit Analytics Dashboard
-
-The Streamlit dashboard presents pharmacy business analytics, including:
 - Branch revenue
 - Medicine revenue
 - Supplier spending
-The dashboard can be run locally using Python or Docker.
-**Live dashboard:** [Launch PharmaFlow Analytics](https://pharmaflow-analytics-dashboard.streamlit.app/)
 
-The hosted dashboard uses synthetic Gold-layer Parquet files and does not require visitors to provide AWS credentials or connect to PostgreSQL.
+## REST API
 
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Application and database health |
+| GET | `/api/reports/branches` | Branch revenue |
+| GET | `/api/reports/medicines` | Medicine revenue |
+| GET | `/api/reports/suppliers` | Supplier spending |
 
-## Agentic AI Analytics Assistant
+## GraphQL API
 
-PharmaFlow includes a local AI-powered analytics assistant built with Qwen3 4B, Ollama, Model Context Protocol (MCP), Python and Streamlit.
+Local endpoint:
 
-The assistant enables natural-language analysis of synthetic Gold-layer datasets, including:
+`http://127.0.0.1:5090/graphql`
 
-- Pharmacy branch revenue rankings
-- Medicine revenue analysis
-- Supplier spending summaries
+Example query:
 
-The AI model selects from approved MCP tools, which retrieve and calculate results from curated Parquet datasets.
-
-### Run the AI Assistant
-
-```powershell
-ollama pull qwen3:4b
-python -m streamlit run dashboard/ai_app.py
+```graphql
+query {
+  branchRevenue {
+    branchName
+    transactions
+    revenue
+  }
+  medicineRevenue {
+    medicineName
+    unitsSold
+    revenue
+  }
+  supplierSpending {
+    supplierName
+    totalOrders
+    totalSpend
+  }
+}
 ```
 
-Open http://localhost:8501.
+The REST and GraphQL endpoints use a shared reporting service.
 
-### Run AI Tests
+## AWS Implementation Status
 
-```powershell
-python -m pytest src/agents/ -v
-```
+| Component | Status |
+|---|---|
+| Amazon S3 | Previously integrated and verified |
+| AWS Lambda | Previously deployed and tested |
+| AWS Glue | Three external tables previously verified |
+| Amazon Athena | Three successful SQL validation queries |
+| CloudWatch and SNS | Monitoring previously verified |
+| Amazon EC2 | Terraform infrastructure configuration |
+| Amazon RDS | Terraform infrastructure configuration |
+| Amazon Aurora PostgreSQL | Terraform validated; not deployed |
 
-**Previously verified:** 20 agent tests passed on 17 November 2026.
+### Amazon Aurora PostgreSQL
 
-The AI dashboard currently runs locally and is separate from the publicly hosted Streamlit analytics dashboard.
+The Aurora module is available at:
 
-For architecture, security boundaries and setup instructions, see [Agentic AI Documentation](docs/agentic-ai.md).
-```
+`infrastructure/terraform-aurora/`
 
+It includes:
 
-## Infrastructure as Code
+- Aurora PostgreSQL cluster and writer instance
+- Private database subnet configuration
+- Restricted PostgreSQL security group
+- Encryption at rest
+- AWS-managed master credentials
+- Automated backups
+- Deletion protection
+- CloudWatch PostgreSQL logging
+- Windows and Linux provider checksums
 
-Terraform is used to manage AWS infrastructure.
+The Terraform configuration has passed local and GitHub Actions
+validation.
 
-### AWS Glue and Athena
+The Aurora database has not been deployed. Local PostgreSQL remains
+the active application database.
 
-The module is located at:
-`infrastructure/terraform-glue-athena/`
-It provisions:
-- One AWS Glue analytics database
-- Three external Glue tables
-- One Amazon Athena workgroup
-All five resources were successfully deployed and verified.
+See [Aurora Infrastructure](infrastructure/terraform-aurora/README.md).
 
-### EC2 and RDS
+## Agentic AI and Observability
 
-Terraform configuration for EC2 and RDS is maintained separately under:
-`infrastructure/terraform-ec2-rds/`
-This infrastructure is separate from the completed Glue and Athena validation milestone.
+The local AI assistant uses approved MCP analytics tools to analyse
+synthetic Gold-layer datasets.
 
-### Monitoring
+Example questions:
 
-The project also includes Terraform-managed monitoring components:
-- CloudWatch error alarms
-- Amazon SNS monitoring topic
-- CloudWatch-to-SNS permissions
-SNS email delivery was previously verified.
+- Which pharmacy branches generate the most revenue?
+- Which medicines have the highest sales revenue?
+- What is the total supplier spending?
+
+The monitoring application records tool execution statistics,
+success rates, execution durations and audit events.
+
+See [Agentic AI Documentation](docs/agentic-ai.md).
 
 ## Local Development
 
 ### Prerequisites
 
 - Python 3.12
-- Docker Desktop
+- .NET 10 SDK
+- Node.js 24
+- Docker
 - Git
-- AWS CLI for cloud operations
-- Terraform for infrastructure operations
+- Terraform for infrastructure validation
+- AWS CLI for optional cloud operations
+- Ollama for optional local AI analytics
 
-### Clone Repository
+### 1. Clone Repository
 
-```powershell
+```bash
 git clone https://github.com/Sesay-samuel/pharmaflow-data-platform.git
 cd pharmaflow-data-platform
-
 ```
 
-### Create Virtual Environment
+### 2. Set Up Python
 
-```powershell
+Windows Command Prompt:
+
+```cmd
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-
+.venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
 ```
 
-### Install Dependencies
+Create `.env` from `.env.example` if it does not already exist,
+and configure the local database connection.
 
-```powershell
-pip install -r requirements.txt
+Never commit real credentials.
 
-```
+### 3. Start PostgreSQL
 
-### Configure Environment
-
-```powershell
-Copy-Item .env.example .env
-
-```
-Update `.env` with your local configuration.
-Never commit passwords, credentials, or access tokens.
-
-### Start PostgreSQL
-
-```powershell
+```bash
 docker compose up -d
-
 ```
 
-### Run ETL Pipeline
+### 4. Generate and Load Data
 
-```powershell
+```bash
 python -m src.generate_data
 python -m src.etl_pipeline
-
 ```
 
-### Start Apache Airflow
+### 5. Configure and Start the ASP.NET Core API
 
-```powershell
-docker compose -f compose.airflow.yaml build
-docker compose -f compose.airflow.yaml up -d
+Open a separate terminal:
 
+```cmd
+cd services\PharmaFlow.Api
 ```
-Open:
-`http://localhost:8081`
-Trigger the DAG:
-`pharmaflow_medallion_pipeline`
 
-### Run Automated Tests
+Configure `ConnectionStrings:PharmaFlow` using .NET user secrets
+or environment variables.
 
-```powershell
-python -m pytest -q
+Connection string template:
 
+```text
+Host=localhost;Port=5433;Database=pharmacy_db;Username=pharmacy_user;Password=YOUR_LOCAL_PASSWORD
 ```
-Previously verified result:
-**14 tests passed - 7 November 2026.**
 
-## Testing and Validation
+Start the API using Windows Command Prompt:
 
-| Component | Verified Result |
+```cmd
+set ASPNETCORE_ENVIRONMENT=Development
+set DOTNET_ENVIRONMENT=Development
+dotnet run --no-launch-profile --urls http://127.0.0.1:5090
+```
+
+Health check:
+
+```bash
+curl http://127.0.0.1:5090/api/health
+```
+
+### 6. Start Next.js Frontend
+
+Open another terminal from the repository root:
+
+```bash
+cd frontend
+npm ci
+```
+
+Create `frontend/.env.local` containing:
+
+```env
+PHARMAFLOW_GRAPHQL_URL=http://127.0.0.1:5090/graphql
+```
+
+Start the development server:
+
+```bash
+npm run dev -- --hostname 127.0.0.1 --port 3000
+```
+
+## Application URLs
+
+| Application | URL |
 |---|---|
-| Automated tests | 14 passed |
-| PostgreSQL retail sales | 10,000 records |
-| PostgreSQL wholesale orders | 3,000 records |
-| Airflow DAG runs | 4 successful |
-| AWS S3 Gold outputs | 4 files verified |
-| AWS Glue tables | 3 verified |
-| Athena SQL queries | 3 successful |
-| Terraform Glue/Athena resources | 5 deployed |
-| Streamlit Docker container | Healthy |
-| SNS email delivery | Verified |
-| S3 encryption | AES256 |
-| S3 versioning | Enabled |
-| S3 public-access blocking | Enabled |
-See [Testing Documentation](docs/testing.md).
+| Next.js Dashboard | http://127.0.0.1:3000 |
+| REST API Health | http://127.0.0.1:5090/api/health |
+| GraphQL | http://127.0.0.1:5090/graphql |
+| Next.js Reports Route | http://127.0.0.1:3000/api/reports |
+| Apache Airflow | http://localhost:8081 |
 
-## CI/CD
+## Automated Testing
 
-GitHub Actions provides automated validation of the project.
-The AWS Glue and Athena pull request passed four checks:
-- Python Tests (push)
-- Python Tests (pull request)
-- Docker Build (push)
-- Docker Build (pull request)
-The milestone was merged into `main` through pull request #8.
+### Python
+
+```bash
+python -m pytest -q
+```
+
+### .NET
+
+Keep the ASP.NET Core API running before executing:
+
+```bash
+dotnet test services/PharmaFlow.Api.Tests/PharmaFlow.Api.Tests.csproj
+```
+
+### Frontend
+
+```bash
+cd frontend
+npm ci
+npm run lint -- src
+npm run build
+npx tsc --noEmit
+```
+
+### Terraform
+
+```bash
+cd infrastructure/terraform-aurora
+terraform init -backend=false -lockfile=readonly
+terraform fmt -check
+terraform validate
+```
+
+## Verified Results
+
+Latest full-stack validation: 25 December 2026.
+
+| Validation | Result |
+|---|---|
+| Python tests | 14 passed |
+| C# REST and GraphQL tests | 14 passed |
+| Latest local automated test results | 28 passed |
+| Next.js production build | Passed |
+| TypeScript validation | Passed |
+| ESLint validation | Passed |
+| Aurora Terraform formatting | Passed |
+| Aurora Terraform validation | Passed |
+| GitHub Actions jobs | 5 out of 5 passed |
+| Successful CI workflow duration | 1 minute 34 seconds |
+
+Earlier project milestones included:
+
+- Four successful Airflow DAG runs
+- Three successful Athena SQL queries
+- Three verified AWS Glue tables
+- Five deployed Glue and Athena infrastructure resources
+- Successful SNS email notification
+- Additional AI-specific testing and monitoring validation
+
+Historical AI test results are separate from the latest
+28-test full-stack verification.
+
+## Continuous Integration
+
+GitHub Actions automatically executes five jobs:
+
+1. Python automated tests
+2. Docker dashboard image build
+3. .NET REST and GraphQL integration tests
+4. Next.js frontend build and validation
+5. Aurora Terraform validation
+
+The integration testing job starts an isolated PostgreSQL service,
+initialises the schema, generates synthetic data, executes ETL,
+starts the API and checks application health before running tests.
+
+CI does not automatically provision AWS infrastructure.
 
 ## Security and Cost Controls
 
-The project uses:
-- AWS IAM Identity Center authentication
+- AWS IAM Identity Center
 - Scoped IAM permissions
 - S3 encryption and public-access blocking
-- SSE-S3 encryption for Athena query results
-- A 10 MiB Athena per-query scan cutoff
-- AWS Budget alerts with a $5 monthly threshold
-- Git exclusions for Terraform state and credentials
-AWS Budget alerts are notifications, not hard spending limits.
-Cloud resources may incur charges even when usage is small.
+- Infrastructure state and credential exclusions
+- Private database networking
+- AWS Secrets Manager configuration for future Aurora deployment
+- Read-only AI analytics tools
+- AI execution audit logging
+- AWS budget notifications
+
+The application uses synthetic data and is intended for portfolio
+demonstration.
+
+Production authentication, authorisation, tenant isolation,
+security testing and operational deployment require further work.
+
+AWS budget notifications are not hard spending limits.
 
 ## Future Enhancements
 
 - Incremental and change-data-capture pipelines
-- Amazon Redshift analytics warehouse
-- Kafka or Amazon SQS event processing
+- Production application authentication and authorisation
+- Live Aurora PostgreSQL deployment and migration
+- Amazon Redshift integration
+- Kafka and SQS event-driven processing
 - Neo4j knowledge graph integration
 - Additional data-quality observability
-- Production-grade secrets management
-- Dashboard usability improvements and additional analytics
+- Automated deployment and production monitoring
 
 ## Documentation
 
 - [Architecture](docs/architecture.md)
-- [AWS Glue and Athena Integration](docs/aws-glue-athena.md)
+- [Full-Stack Architecture](docs/fullstack-architecture.md)
 - [Testing](docs/testing.md)
+- [AWS Glue and Athena](docs/aws-glue-athena.md)
 - [Agentic AI Analytics](docs/agentic-ai.md)
+- [Aurora Terraform Infrastructure](infrastructure/terraform-aurora/README.md)
 
 ## Data Privacy
 
 All datasets are synthetic.
-No real patient, customer, or pharmacy transaction data is used.
+
+No real patient, customer or pharmacy transaction data is used.
 
 ## Author
 
 **Samuel Sesay**
+
 [GitHub Repository](https://github.com/Sesay-samuel/pharmaflow-data-platform)

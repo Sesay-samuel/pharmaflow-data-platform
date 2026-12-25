@@ -1,0 +1,23 @@
+aws_region  = "eu-west-2"
+aws_profile = "pharmaflow-dev"
+
+# Replace with an existing VPC before deployment
+vpc_id = "vpc-REPLACE_ME"
+
+# Private subnets in different availability zones
+private_subnet_ids = [
+  "subnet-REPLACE_ME_A",
+  "subnet-REPLACE_ME_B"
+]
+
+# Existing application security group
+application_security_group_id = "sg-REPLACE_ME"
+
+# Aurora PostgreSQL configuration
+cluster_identifier    = "pharmaflow-aurora-dev"
+aurora_engine_version = "REPLACE_WITH_SUPPORTED_VERSION"
+db_instance_class     = "db.t4g.medium"
+
+database_name           = "pharmacy_db"
+master_username         = "pharmacy_admin"
+backup_retention_period = 7

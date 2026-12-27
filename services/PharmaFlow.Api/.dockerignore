@@ -1,0 +1,15 @@
+bin/
+obj/
+TestResults/
+.git/
+.vs/
+.vscode/
+.env
+.env.*
+*.user
+*.suo
+*.pfx
+*.pem
+secrets.json
+Dockerfile
+.dockerignore

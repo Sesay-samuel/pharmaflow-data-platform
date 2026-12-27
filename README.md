@@ -1,5 +1,28 @@
 ﻿# PharmaFlow — Full-Stack Data Engineering & Agentic AI Platform
 
+## Live Demonstration
+
+PharmaFlow is publicly deployed as an end-to-end
+pharmacy retail and wholesale analytics platform.
+
+- [Live Analytics Dashboard](https://pharmaflow-dashboard.vercel.app/)
+- [REST API Health](https://pharmaflow-api-c8c8.onrender.com/api/health)
+- [GraphQL API](https://pharmaflow-api-c8c8.onrender.com/graphql)
+
+### Cloud Deployment
+
+| Component | Hosting Platform |
+|---|---|
+| React and Next.js | Vercel |
+| ASP.NET Core and GraphQL | Render |
+| PostgreSQL | Neon |
+
+The platform uses 13,050 synthetic database records,
+including 10,000 retail transactions and 3,000 wholesale orders.
+
+Note: Free-tier hosting may introduce cold-start delays.
+All data is synthetic and intended for demonstration purposes.
+
 [![PharmaFlow CI](https://github.com/Sesay-samuel/pharmaflow-data-platform/actions/workflows/pharmaflow-ci.yml/badge.svg)](https://github.com/Sesay-samuel/pharmaflow-data-platform/actions/workflows/pharmaflow-ci.yml)
 
 **C# | .NET | React | Next.js | TypeScript | GraphQL | Python | AWS | PostgreSQL | Terraform | Agentic AI**
